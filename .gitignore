@@ -3,3 +3,5 @@ test.txt
 output.txt
 *.log
 *cpython-313.pyc
+*cpython-314.pyc
+target/
