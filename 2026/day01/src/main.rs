@@ -1,14 +1,8 @@
 use std::collections::HashMap;
-use std::env;
-use std::fs;
 
 fn main() {
-    let file_path = env::args().nth(1).unwrap_or("example.txt".to_string());
+    let contents = common::read_file();
     let mut counts: HashMap<u32, u32> = HashMap::new();
-
-    println!("Using: {file_path}");
-
-    let contents = fs::read_to_string(file_path).expect("Should have been able to read the file.");
 
     for line in contents.lines() {
         let number: u32 = match line.trim().parse() {
