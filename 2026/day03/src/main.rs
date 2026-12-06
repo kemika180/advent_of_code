@@ -1,12 +1,11 @@
 fn main() {
     let contents = common::read_file();
 
-    let grid: Vec<Vec<char>> = contents.lines().map(|a| a.chars().collect()).collect();
-
+    let grid = common::to_grid(contents);
     let y_len = grid.len();
     let x_len = grid[0].len();
-    let mut count1 = 0;
 
+    let mut count1 = 0;
     for x in 0..x_len {
         for y in 0..y_len {
             if grid[y][x] == '#' {
